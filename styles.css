@@ -1,11 +1,45 @@
+@font-face {
+font-family: charter;
+font-style: normal;
+font-weight: normal;
+font-stretch: normal;
+src: url('charter_regular.woff2') format('woff2');
+}
+
+@font-face {
+font-family: charter;
+font-style: italic;
+font-weight: normal;
+font-stretch: normal;
+src: url('charter_italic.woff2') format('woff2');
+}
+
+@font-face {
+font-family: charter;
+font-style: normal;
+font-weight: bold;
+font-stretch: normal;
+src: url('charter_bold.woff2') format('woff2');
+}
+
+@font-face {
+font-family: charter;
+font-style: italic;
+font-weight: bold;
+font-stretch: normal;
+src: url('charter_bold_italic.woff2') format('woff2');
+}
+
 :root {
-    --font: "Helvetica", sans-serif;
+    --font: 'carter';
+    /* --font: "Helvetica", sans-serif; */
     --font_normal: 400;
     --font_bold: 700;
     --font_xl: 3rem;
     --font_lg: 2rem;
     --font_md: 1.5rem;
     --font_sm: 1rem;
+    --font_sm: 1.125rem;
     --font_xs: 0.875rem;
     --font_xxs: 0.75rem;
     
@@ -34,6 +68,7 @@ body {
 
     color: var(--text);
     background: var(--bg);
+    font-size: var(--font_sm);
 }
 
 .container-xxl {
@@ -82,9 +117,14 @@ h3 {
     line-height: 1.2;
 }
 
-p {
+h4 {
     font-size: var(--font_sm);
-    line-height: 1.5;
+    font-weight: var(--font_bold);
+    line-height: 1.2;
+}
+
+p {
+    line-height: 1.45;
 }
 
 img {
@@ -341,12 +381,14 @@ footer span {
     margin-bottom: 1.6rem;
 }
 
+/*
 .article table {
     width: 100%;
     border-collapse: collapse;
     font-size: 1.4rem;
     margin-top: 1.6rem;
 }
+*/
 
 .article th {
     text-align: left;
@@ -619,6 +661,15 @@ footer span {
 /* LISTING */
 /**************************************/
 
+.listing-tag {
+    display: inline-block;
+    font-size: var(--font_xxs);
+    background-color: #f2f2f2;
+    padding: 0.25rem 1rem;
+    border-radius: 9999px;
+    margin-bottom: 1rem;
+}
+
 .listing {
     max-width: 80rem;
     margin: 0 auto 3rem;
@@ -646,7 +697,7 @@ footer span {
 }
 
 .listing h2 {
-    margin-top: 2rem;
+    margin-top: 3rem;
     margin-bottom: 1rem;
 }
 
@@ -663,6 +714,7 @@ footer span {
     margin-top: 1rem;
 }
 
+/*
 .listing article table {
     width: 100%;
     border-collapse: collapse;
@@ -684,6 +736,7 @@ footer span {
     border-bottom: 1px solid #e2e8f0;
     vertical-align: top;
 }
+*/
 
 .toc-desktop {
   position: sticky;
@@ -771,10 +824,12 @@ footer span {
   height: auto;
 }
 
+/*
 .quick-facts table {
   width: 100%;
   border-collapse: collapse;
 }
+*/
 
 .quick-facts th,
 .quick-facts td {
@@ -953,3 +1008,138 @@ ORGANIZATION LISTING
     border: 1px solid oklch(92.2% 0 0);
 }
 
+.quick-facts-intro {
+    font-size: var(--font_xs);
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.quick-facts-intro > div {
+    display: table-row;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.quick-facts-intro dt,
+.quick-facts-intro dd {
+    display: table-cell;
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.quick-facts-intro dt {
+    width: 30%;
+    font-weight: 600;
+    color: #555;
+}
+
+.quick-facts-intro dd {
+    margin: 0;
+}
+
+.botanical-identity dl {
+    font-size: var(--font_xs);
+    display: grid;
+    grid-template-columns: minmax(140px, 30%) 1fr;
+    margin: 0;
+    border-top: 1px solid #ddd;
+}
+
+.botanical-identity dl > div {
+    display: contents;
+}
+
+.botanical-identity dt,
+.botanical-identity dd {
+    padding: 12px 16px;
+    margin: 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.botanical-identity dt {
+    font-weight: 600;
+    background: #f7f7f7;
+}
+
+.botanical-identity dd {
+    background: #fff;
+}
+
+@media (max-width: 480px) {
+    .botanical-identity dl {
+        grid-template-columns: 1fr;
+    }
+
+    .botanical-identity dt {
+        padding-bottom: 4px;
+        border-bottom: 0;
+    }
+
+    .botanical-identity dd {
+        padding-top: 4px;
+    }
+}
+
+.list-indent {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.source {
+    font-size: var(--font_xxs);
+}
+
+/* Scientific data tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0 2rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: left;
+  border-top: 1px solid #333;
+}
+
+table caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+table th,
+table td {
+  padding: 0.65rem 1rem;
+  vertical-align: top;
+}
+
+/* Column headings */
+table thead th {
+  font-weight: 600;
+  border-bottom: 1px solid #333;
+}
+
+/* Body rows */
+table tbody th,
+table tbody td {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+table tbody th[scope="row"] {
+  width: 42%;
+  font-weight: 400;
+}
+
+/* Responsive wrapper */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-wrapper table {
+  min-width: 420px;
+}
